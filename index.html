@@ -66,6 +66,11 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;h
 @media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero{padding:56px 0 64px}}
 
 .schemasectie{background:var(--lila2)}
+.schematabs{display:flex;gap:8px;justify-content:center;margin:0 0 16px}
+.schematabs button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:9px 20px;cursor:pointer;background:#fff;color:var(--paars);box-shadow:inset 0 0 0 2px var(--lila)}
+.schematabs button.actief{background:var(--paars);color:#fff;box-shadow:none}
+.schemafoto[hidden]{display:none}
+.schemafoto figcaption{color:var(--muted);font-size:14px;padding:8px 6px 2px;text-align:center}
 .schemafoto{margin:0 auto;max-width:785px;background:#fff;border-radius:18px;padding:10px;box-shadow:0 16px 40px rgba(30,58,138,.18)}
 .schemafoto img{display:block;width:100%;height:auto;border-radius:10px}
 /* voordelen */
@@ -185,12 +190,28 @@ footer{padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
   <div class="wrap">
     <div class="eyebrow">Zo ziet het eruit</div>
     <h2>Je schema in je agenda</h2>
-    <p class="intro">Elke training staat per dag klaar in intervals.icu: sport, duur en afstand, met je zones en je wedstrijd erbij. Dit is een echt voorbeeld uit twee weken in november. Klik op de afbeelding om hem groot te bekijken.</p>
-    <figure class="schemafoto">
-      <a href="schema-voorbeeld.png" target="_blank" rel="noopener" title="Klik om groter te bekijken"><img src="schema-voorbeeld.png" alt="Voorbeeld van een trainingsschema in intervals.icu: twee weken met zwemmen, fietsen, lopen, kracht en een wedstrijd" loading="lazy"></a>
+    <p class="intro">Elke training staat per dag klaar in intervals.icu: sport, duur en afstand, met de opbouw van elke training en je wedstrijd erbij. Dit zijn echte voorbeelden. Klik op een afbeelding om hem groot te bekijken.</p>
+    <div class="schematabs" role="tablist">
+      <button type="button" class="actief" data-t="gepland" role="tab">Vooraf gepland</button>
+      <button type="button" data-t="gedaan" role="tab">Na je trainingen</button>
+    </div>
+    <figure class="schemafoto" id="schema-gepland">
+      <a href="schema-voorbeeld-lievegem.png" target="_blank" rel="noopener" title="Klik om groter te bekijken"><img src="schema-voorbeeld-lievegem.png" alt="Voorbeeld van een gepland trainingsschema in intervals.icu: de twee weken voor de Halve Triatlon Lievegem" loading="lazy"></a>
+      <figcaption>Twee weken richting je wedstrijd, vooraf gepland: je ziet wat je doet, met de opbouw van elke training en de aftelling naar je doel.</figcaption>
+    </figure>
+    <figure class="schemafoto" id="schema-gedaan" hidden>
+      <a href="schema-voorbeeld.png" target="_blank" rel="noopener" title="Klik om groter te bekijken"><img src="schema-voorbeeld.png" alt="Voorbeeld van een uitgevoerd trainingsschema in intervals.icu: twee weken met zwemmen, fietsen, lopen, kracht en een wedstrijd" loading="lazy"></a>
+      <figcaption>Dezelfde agenda na je trainingen: wat je deed, met hartslag, tempo en je wedstrijd.</figcaption>
     </figure>
   </div>
 </section>
+<script>
+document.querySelectorAll('.schematabs button').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.schematabs button').forEach(function(x){x.classList.toggle('actief',x===b)});
+  document.getElementById('schema-gepland').hidden=b.dataset.t!=='gepland';
+  document.getElementById('schema-gedaan').hidden=b.dataset.t!=='gedaan';
+});});
+</script>
 
 <section id="aanbod">
   <div class="wrap">
