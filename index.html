@@ -65,6 +65,9 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;h
 .dag small{display:block;font-weight:400;opacity:.9;font-size:12px}
 @media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero{padding:56px 0 64px}}
 
+.schemafoto{margin:0;background:#fff;border-radius:18px;padding:10px;box-shadow:0 24px 60px rgba(10,20,60,.35)}
+.schemafoto img{display:block;width:100%;height:auto;border-radius:10px}
+.schemafoto figcaption{color:var(--muted);font-size:13px;padding:8px 6px 2px;text-align:center}
 /* voordelen */
 .raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .voordeel{background:var(--lila2);border-radius:16px;padding:24px}
@@ -176,14 +179,10 @@ footer{padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
       </div>
       <p class="klein"><strong>Vanaf € 49</strong> · eerste 4 weken gratis · stoppen kost niets · niets te installeren</p>
     </div>
-    <div class="kaartje" aria-label="Voorbeeld van een trainingsweek">
-      <div class="kop"><strong style="color:var(--ink)">Jouw week</strong><span>voorbeeld</span></div>
-      <div class="dag"><b>ma</b><div class="blok rust">Rustdag</div></div>
-      <div class="dag"><b>di</b><div class="blok" style="background:var(--loop)">Lopen · intervallen<small>55 min · 5 × 4 min zone 4</small></div></div>
-      <div class="dag"><b>wo</b><div class="blok" style="background:var(--zwem)">Zwemmen · techniek<small>45 min · 1800 m</small></div></div>
-      <div class="dag"><b>do</b><div class="blok" style="background:var(--kracht)">Kracht · core<small>30 min · met tekeningen</small></div></div>
-      <div class="dag"><b>za</b><div class="blok" style="background:var(--fiets)">Fietsen · duur<small>2 u · zone 2</small></div></div>
-    </div>
+    <figure class="schemafoto">
+      <a href="schema-voorbeeld.png" target="_blank" rel="noopener" title="Klik om groter te bekijken"><img src="schema-voorbeeld.png" alt="Voorbeeld van een trainingsschema in intervals.icu: twee weken met zwemmen, fietsen, lopen, kracht en een wedstrijd" loading="eager"></a>
+      <figcaption>Zo ziet je schema eruit in intervals.icu: twee weken met alle trainingen en een wedstrijd. Klik om te vergroten.</figcaption>
+    </figure>
   </div>
 </section>
 
